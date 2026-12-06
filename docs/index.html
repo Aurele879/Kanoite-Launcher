@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kanoite Launcher : launcher Minecraft Java Edition léger et portable pour Windows. Authentification officielle Microsoft OAuth2, profils isolés et réglage RAM.">
     <title>Kanoite Launcher — Launcher Minecraft natif et isolé</title>
     <style>
         :root {
-            /* Palette de gui.py + thème #db7704 */
             --bg-root: #1C1C1C;
             --bg-badge: #222222;
             --bg-frame: #232323;
@@ -35,7 +35,7 @@
             --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -77,7 +77,6 @@
             padding: 0 24px;
         }
 
-        /* Header */
         header {
             position: sticky;
             top: 0;
@@ -151,7 +150,6 @@
             gap: 10px;
         }
 
-        /* Boutons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -216,7 +214,6 @@
             font-size: 0.96rem;
         }
 
-        /* Hero Section */
         .hero {
             padding: 72px 0 84px;
             border-bottom: 1px solid var(--border-frame);
@@ -288,7 +285,6 @@
             gap: 6px;
         }
 
-        /* Fenêtre d'aperçu interactive du launcher */
         .launcher-window {
             background-color: var(--bg-root);
             border: 1px solid var(--border-frame);
@@ -371,7 +367,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Mockup Vue Accueil */
         .mock-topbar {
             display: flex;
             justify-content: flex-end;
@@ -542,7 +537,6 @@
             background-color: var(--orange-hover);
         }
 
-        /* Mockup Vue Auth Microsoft */
         .mock-auth-card {
             margin: auto;
             width: 100%;
@@ -618,7 +612,6 @@
             background-color: var(--red-hover);
         }
 
-        /* Mockup Vue Paramètres RAM */
         .mock-settings-box {
             margin: auto;
             width: 100%;
@@ -664,7 +657,6 @@
             gap: 10px;
         }
 
-        /* Sections */
         section {
             padding: 76px 0;
             border-bottom: 1px solid var(--border-frame);
@@ -698,7 +690,6 @@
             font-size: 0.98rem;
         }
 
-        /* Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -778,7 +769,6 @@
             border-radius: var(--radius-sm);
         }
 
-        /* Architecture & File Tree */
         .arch-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -863,7 +853,6 @@
             margin-bottom: 4px;
         }
 
-        /* Installation Steps */
         .steps-list {
             display: flex;
             flex-direction: column;
@@ -915,7 +904,30 @@
             border-radius: 4px;
         }
 
-        /* Footer */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .faq-item {
+            background-color: var(--bg-frame);
+            border: 1px solid var(--border-frame);
+            border-radius: var(--radius-md);
+            padding: 22px;
+        }
+
+        .faq-item h3 {
+            font-size: 1rem;
+            color: var(--text-white);
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
         footer {
             padding: 36px 0;
             color: var(--text-status);
@@ -945,22 +957,11 @@
             color: var(--text-white);
         }
 
-        /* Subtle Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         @media (max-width: 900px) {
             .hero-grid,
             .features-grid,
-            .arch-grid {
+            .arch-grid,
+            .faq-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -991,13 +992,11 @@
                 <a href="#fonctionnalites">Fonctionnalités</a>
                 <a href="#architecture">Structure</a>
                 <a href="#installation">Installation</a>
+                <a href="#faq">FAQ</a>
             </nav>
 
             <div class="nav-actions">
                 <a href="https://github.com/Aurele879/Kanoite-Launcher" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
                     GitHub
                 </a>
                 <a href="https://github.com/Aurele879/Kanoite-Launcher/releases/download/2.1/kanoite-installer.exe" target="_blank" rel="noopener" class="btn btn-primary">
@@ -1021,11 +1020,6 @@
                     </p>
                     <div class="hero-cta">
                         <a href="https://github.com/Aurele879/Kanoite-Launcher/releases/download/2.1/kanoite-installer.exe" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="7 10 12 15 17 10"/>
-                                <line x1="12" y1="15" x2="12" y2="3"/>
-                            </svg>
                             Télécharger pour Windows
                         </a>
                         <a href="https://github.com/Aurele879/Kanoite-Launcher" target="_blank" rel="noopener" class="btn btn-blue btn-lg">
@@ -1053,7 +1047,6 @@
                     </div>
 
                     <div class="window-viewport">
-                        <!-- Vue Principale -->
                         <div class="view-panel active" id="view-main">
                             <div class="mock-topbar">
                                 <div class="mock-badge">
@@ -1088,22 +1081,15 @@
 
                                 <div class="mock-play-group">
                                     <button class="mock-gear-btn" onclick="switchView('settings')" title="Paramètres RAM" aria-label="Paramètres">
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <circle cx="12" cy="12" r="3"/>
-                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                                        </svg>
+                                        ⚙
                                     </button>
                                     <button class="mock-play-btn" id="mockPlayBtn">
                                         <span>PLAY</span>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="5 3 19 12 5 21 5 3"/>
-                                        </svg>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Vue Authentification Microsoft -->
                         <div class="view-panel" id="view-auth">
                             <div class="mock-auth-card">
                                 <h4>Microsoft Authentication</h4>
@@ -1116,7 +1102,6 @@
                             </div>
                         </div>
 
-                        <!-- Vue Paramètres RAM -->
                         <div class="view-panel" id="view-settings">
                             <div class="mock-settings-box">
                                 <h4>Settings</h4>
@@ -1136,21 +1121,16 @@
 
         <section id="fonctionnalites">
             <div class="container">
-                <div class="section-header reveal">
+                <div class="section-header">
                     <span class="section-label">Conception technique</span>
                     <h2>Pensé pour la stabilité et la clarté</h2>
                     <p>Chaque module du launcher remplit un rôle précis, sans couche superflue ni processus résident inutile.</p>
                 </div>
 
                 <div class="features-grid">
-                    <article class="feature-card reveal">
+                    <article class="feature-card">
                         <div class="feature-top">
-                            <div class="feature-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                </svg>
-                            </div>
+                            <div class="feature-icon">🔒</div>
                             <span class="feature-tag">auth.py</span>
                         </div>
                         <h3>Flux OAuth2 Device Code Microsoft</h3>
@@ -1158,13 +1138,9 @@
                         <div class="feature-detail">Session persistante dans account.json • Rafraîchissement silencieux au démarrage</div>
                     </article>
 
-                    <article class="feature-card reveal">
+                    <article class="feature-card">
                         <div class="feature-top">
-                            <div class="feature-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                                </svg>
-                            </div>
+                            <div class="feature-icon">📁</div>
                             <span class="feature-tag">profile.py</span>
                         </div>
                         <h3>Isolation stricte des profils</h3>
@@ -1172,18 +1148,9 @@
                         <div class="feature-detail">Accès direct au dossier du profil en un clic depuis l'éditeur</div>
                     </article>
 
-                    <article class="feature-card reveal">
+                    <article class="feature-card">
                         <div class="feature-top">
-                            <div class="feature-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
-                                    <rect x="9" y="9" width="6" height="6"/>
-                                    <line x1="9" y1="1" x2="9" y2="4"/>
-                                    <line x1="15" y1="1" x2="15" y2="4"/>
-                                    <line x1="9" y1="20" x2="9" y2="23"/>
-                                    <line x1="15" y1="20" x2="15" y2="23"/>
-                                </svg>
-                            </div>
+                            <div class="feature-icon">⚙</div>
                             <span class="feature-tag">main.py</span>
                         </div>
                         <h3>Détection RAM & Lancement détaché</h3>
@@ -1191,14 +1158,9 @@
                         <div class="feature-detail">Masquage automatique de l'interface en jeu et restauration à la fermeture</div>
                     </article>
 
-                    <article class="feature-card reveal">
+                    <article class="feature-card">
                         <div class="feature-top">
-                            <div class="feature-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="16 18 22 12 16 6"/>
-                                    <polyline points="8 6 2 12 8 18"/>
-                                </svg>
-                            </div>
+                            <div class="feature-icon">&lt;/&gt;</div>
                             <span class="feature-tag">Portable Build</span>
                         </div>
                         <h3>Exécutable autonome & Discord RPC</h3>
@@ -1211,13 +1173,13 @@
 
         <section id="architecture">
             <div class="container">
-                <div class="section-header reveal">
+                <div class="section-header">
                     <span class="section-label">Arborescence portable</span>
                     <h2>Tout tient dans un seul dossier</h2>
                     <p>Cliquez sur un élément de l'arborescence pour inspecter son rôle dans le fonctionnement du launcher.</p>
                 </div>
 
-                <div class="arch-grid reveal">
+                <div class="arch-grid">
                     <div class="tree-box">
                         <div class="tree-header">
                             <span>Kanoite Launcher/</span>
@@ -1277,6 +1239,35 @@
                 </div>
             </div>
         </section>
+
+        <section id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Questions fréquentes</span>
+                    <h2>Informations pratiques</h2>
+                    <p>Réponses rapides sur la compatibilité, la sécurité et l'utilisation de Kanoite Launcher.</p>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3>Faut-il un compte Minecraft officiel ?</h3>
+                        <p>Oui. Kanoite Launcher utilise l'authentification officielle Microsoft OAuth2 et les services Minecraft pour vérifier la licence du jeu.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Le launcher est-il lié à Mojang ou Microsoft ?</h3>
+                        <p>Non. C'est un projet open source indépendant conçu pour Windows 64-bit, sans affiliation officielle avec Mojang Studios ou Microsoft.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Puis-je déplacer le dossier sur un autre disque ?</h3>
+                        <p>Oui. Comme les profils, configurations et sessions restent dans le dossier du launcher, tu peux le déplacer ou le lancer depuis une clé USB.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Comment vérifier ou signaler un souci ?</h3>
+                        <p>Le code source et les releases sont publiés sur GitHub : tu peux consulter les versions ou ouvrir une issue en cas de bug.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -1293,7 +1284,6 @@
     </footer>
 
     <script>
-        // Scroll progress hairline
         window.addEventListener("scroll", () => {
             const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
             const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1301,7 +1291,6 @@
             document.getElementById("scrollIndicator").style.width = progress + "%";
         }, { passive: true });
 
-        // Interactive launcher preview tabs
         const tabs = document.querySelectorAll(".win-tab");
         const panels = document.querySelectorAll(".view-panel");
 
@@ -1314,7 +1303,6 @@
             tab.addEventListener("click", () => switchView(tab.dataset.view));
         });
 
-        // Interactive profile switcher inside mockup
         const profileSelect = document.getElementById("mockProfileSelect");
         const profileTitle = document.getElementById("mockProfileTitle");
         const profilePath = document.getElementById("mockProfilePath");
@@ -1326,7 +1314,6 @@
             profilePath.textContent = `instances/${name} • Release ${version}`;
         });
 
-        // Simulated Play button state
         const playBtn = document.getElementById("mockPlayBtn");
         let isLaunching = false;
         playBtn.addEventListener("click", () => {
@@ -1336,13 +1323,12 @@
             playBtn.innerHTML = "<span>LAUNCHING...</span>";
             discordStatus.textContent = `Discord RPC : Playing Minecraft ${version}`;
             setTimeout(() => {
-                playBtn.innerHTML = '<span>PLAY</span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+                playBtn.innerHTML = "<span>PLAY</span>";
                 discordStatus.textContent = "Discord RPC : Idle";
                 isLaunching = false;
             }, 2200);
         });
 
-        // Interactive RAM slider inside mockup
         const ramSlider = document.getElementById("ramSlider");
         const ramLabel = document.getElementById("ramLabel");
         const jvmFlags = document.getElementById("jvmFlags");
@@ -1353,7 +1339,6 @@
             jvmFlags.textContent = `jvmArguments: ["-Xmx${val}G", "-Xms${val}G"]`;
         });
 
-        // Copy code feedback in Auth view
         const copyBtn = document.getElementById("mockCopyBtn");
         copyBtn.addEventListener("click", () => {
             const code = document.getElementById("mockCodeValue").textContent;
@@ -1368,7 +1353,6 @@
             }, 1800);
         });
 
-        // Interactive directory tree inspector
         const treeItems = document.querySelectorAll(".tree-item");
         const treeInspector = document.getElementById("treeInspector");
 
@@ -1379,18 +1363,6 @@
                 treeInspector.innerHTML = `<strong>${item.dataset.title}</strong><span>${item.dataset.desc}</span>`;
             });
         });
-
-        // Subtle scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
