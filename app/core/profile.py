@@ -56,7 +56,7 @@ def get_profile_from_name(name):
 def verify_str(name_to_verify):
     """ Verify that a profile name contains only allowed characters """
     allowed_characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"
-    if name_to_verify == "" or name_to_verify == "none":
+    if name_to_verify == "" or name_to_verify == "none" or name_to_verify.startswith("nigg"):
         return False
     for char in name_to_verify:
         if char not in allowed_characters:

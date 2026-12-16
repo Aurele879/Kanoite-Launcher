@@ -80,6 +80,7 @@ class LauncherGUI(GUI):
         add_profile_button = find_element(ui.button, "+")
         profiles_dropdown = find_element(ui.dropdown_button, "Select a Profile")
         edit_profile_button = find_element(ui.button, "Edit Profile")
+        logout_button = find_element(ui.button, "Logout")
 
         profile_names = profile.get_profile_list_by_name()
         selected_name = config.get_last_used_profile()
@@ -87,13 +88,16 @@ class LauncherGUI(GUI):
             selected_name = profile_names[0] if profile_names else "none"
             config.set_last_used_profile(selected_name)
 
+        def format_profile_label(name):
+            return name[:10] + "..." if len(name) > 10 else name
+
         if profiles_dropdown is not None:
             if selected_name != "none":
-                profiles_dropdown.set_text(selected_name)
+                profiles_dropdown.set_text(format_profile_label(selected_name))
 
             def select_profile(name):
                 config.set_last_used_profile(name)
-                profiles_dropdown.set_text(name)
+                profiles_dropdown.set_text(format_profile_label(name))
 
             with profiles_dropdown:
                 if profile_names:
@@ -160,6 +164,12 @@ class LauncherGUI(GUI):
                 return
             ui.navigate.to("/edit-profile")
 
+        def handle_logout():
+            auth.remove_account()
+            self.current_account = None
+            ui.notify("Logged out.", type="info")
+            ui.navigate.to("/login")
+
         if play_button is not None:
             play_button.on_click(handle_play)
         if settings_button is not None:
@@ -168,6 +178,8 @@ class LauncherGUI(GUI):
             add_profile_button.on_click(lambda: ui.navigate.to("/create-profile"))
         if edit_profile_button is not None:
             edit_profile_button.on_click(handle_edit_profile)
+        if logout_button is not None:
+            logout_button.on_click(handle_logout)
 
     def settings_page(self):
         """ Wire all interactive widgets on the settings page """
@@ -199,12 +211,9 @@ class LauncherGUI(GUI):
         super().login_page()
 
         status_label = find_element(ui.label, "Please enter your code to login.")
-        code_input = find_element(ui.input, "Code")
+        code_display = find_element(ui.label, "----")
         get_code_button = find_element(ui.button, "Get Code")
         login_button = find_element(ui.button, "Login")
-
-        if code_input is not None:
-            code_input.props("readonly")
 
         def set_status(message):
             if status_label is not None and not status_label.is_deleted:
@@ -230,8 +239,8 @@ class LauncherGUI(GUI):
                 interval = device_data.get("interval", 5)
                 expires_in = device_data.get("expires_in", 900)
 
-                if code_input is not None:
-                    code_input.set_value(user_code)
+                if code_display is not None:
+                    code_display.set_text(user_code)
                 set_status(f"Enter this code on {self.current_verification_uri}")
                 ui.notify(f"Verification code: {user_code}", type="info")
                 webbrowser.open(self.current_verification_uri)

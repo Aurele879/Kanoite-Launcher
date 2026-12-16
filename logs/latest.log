@@ -1,0 +1,44 @@
+[17:12:55] [Datafixer Bootstrap #0/INFO]: 312 Datafixer optimizations took 355 milliseconds
+[17:13:00] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[17:13:00] [Render thread/INFO]: Setting user: Aurele879
+[17:13:00] [Render thread/INFO]: Backend library: LWJGL version 3.4.3+4
+[17:13:00] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[17:13:00] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.4
+[17:13:00] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[17:13:00] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14-62f10da
+[17:13:00] [Render thread/ERROR]: loader_get_json: Failed to open JSON file C:\Program Files (x86)\Epic Games\Epic Online Services\managedArtifacts\98bc04bc842e4906993fd6d6644ffb8d\EOSOverlayVkLayer-Win64.json
+	com.mojang.renderpearl.backend.vulkan.VulkanInstance.<init>(VulkanInstance.java:98)
+	com.mojang.renderpearl.backend.vulkan.VulkanBackend.createDevice(VulkanBackend.java:147)
+	net.minecraft.client.Minecraft.<init>(Minecraft.java:525)
+	net.minecraft.client.main.Main.main(Main.java:278)
+[17:13:00] [Render thread/INFO]: Enabling optional FeatureSet [EXT MultiDraw]
+[17:13:00] [Render thread/INFO]: Enabling optional FeatureSet [Calibrated Timestamps]
+[17:13:00] [Render thread/INFO]: Enabling optional FeatureSet [DXGI Surface]
+[17:13:00] [Render thread/INFO]: Enabling optional FeatureSet [NV Diagnostic Checkpoint]
+[17:13:00] [Render thread/INFO]: Enabling optional FeatureSet [Wireframe]
+[17:13:00] [Render thread/INFO]: Optional FeatureSet [AMD Buffer Marker] not supported
+[17:13:01] [Render thread/INFO]: Vulkan unable to import D3D12 images
+[17:13:01] [Render thread/INFO]: Using graphics backend Vulkan, using drivers: 1.4.312 Intel Corporation 101.6874
+[17:13:01] [Render thread/INFO]: Using graphics device: Intel(R) Arc(TM) Graphics (INTEL)
+[17:13:01] [Render thread/INFO]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_NV_device_diagnostic_checkpoints (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_win32_surface (I), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+[17:13:01] [Render thread/INFO]: Created window using SDL video driver: windows
+[17:13:01] [Render thread/INFO]: Reloading ResourceManager: vanilla, vanilla
+[17:13:01] [Worker-Main-9/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[17:13:01] [Worker-Main-6/INFO]: Found unifont_pua-17.0.01.hex, loading
+[17:13:01] [Worker-Main-13/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+[17:13:03] [Signaling/INFO]: Signaling connected
+[17:13:03] [Render thread/INFO]: OpenAL initialized on device OpenAL Soft on Haut-parleurs (2- Realtek(R) Audio)
+[17:13:03] [Render thread/INFO]: Sound engine started
+[17:13:03] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[17:13:03] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[17:13:04] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[17:13:04] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[17:13:04] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[17:13:04] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[17:13:04] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[17:13:10] [Render thread/INFO]: Stopping!
