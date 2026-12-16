@@ -2,12 +2,12 @@ import os
 import subprocess
 import uuid
 import minecraft_launcher_lib
-from core import auth, config
+from core import auth, config, profile
 
 """
 === INTEGRATED MODPACK CONFIGURATION ===
 """
-INTEGRATED_DIR = "integrated_game"
+INTEGRATED_DIR = os.path.abspath("integrated_game")
 MC_VERSION = "26.3"
 MOD_LOADER = "fabric"
 
@@ -46,29 +46,34 @@ def get_options(account=None):
     return options
 
 
-def get_installed_fabric_version():
-    """ Return the installed Fabric version ID matching MC_VERSION if present """
-    if not os.path.exists(INTEGRATED_DIR):
-        return None
-    for installed in minecraft_launcher_lib.utils.get_installed_versions(INTEGRATED_DIR):
-        version_id = installed.get("id", "")
-        if "fabric" in version_id.lower() and MC_VERSION in version_id:
-            return version_id
-    return None
+def install_mrpack(mrpack_path):
+    """ Install a .mrpack modpack into the integrated game directory """
+    os.makedirs(INTEGRATED_DIR, exist_ok=True)
+    minecraft_launcher_lib.mrpack.install_mrpack(mrpack_path, INTEGRATED_DIR)
 
 
 def install_and_launch_integrated(account=None):
-    """ Install Minecraft 26.3 with Fabric if missing and launch the integrated modpack """
+    """ Install Minecraft with Fabric if missing and launch the integrated modpack """
     os.makedirs(INTEGRATED_DIR, exist_ok=True)
 
-    fabric_version_id = get_installed_fabric_version()
-    if fabric_version_id is None:
-        modloader = minecraft_launcher_lib.mod_loader.get_mod_loader(MOD_LOADER)
-        fabric_version_id = modloader.install(MC_VERSION, INTEGRATED_DIR)
+    profile.create_dummy_launcher_config(INTEGRATED_DIR, MC_VERSION)
+
+    fabric = minecraft_launcher_lib.mod_loader.get_mod_loader(MOD_LOADER)
+    loader_version = fabric.get_latest_loader_version(MC_VERSION)
+    installed_version_id = fabric.get_installed_version(MC_VERSION, loader_version)
+
+    version_dir = os.path.join(INTEGRATED_DIR, "versions", installed_version_id)
+    if not os.path.exists(version_dir):
+        minecraft_launcher_lib.install.install_minecraft_version(MC_VERSION, INTEGRATED_DIR)
+        fabric.install(MC_VERSION, INTEGRATED_DIR, loader_version=loader_version)
+
+        app_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        install_mrpack(os.path.join(app_dir, "assets", "integrated.mrpack"))
+    
 
     options = get_options(account)
     command = minecraft_launcher_lib.command.get_minecraft_command(
-        fabric_version_id,
+        installed_version_id,
         INTEGRATED_DIR,
         options
     )
@@ -76,3 +81,6 @@ def install_and_launch_integrated(account=None):
         command,
         creationflags=subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     )
+
+
+

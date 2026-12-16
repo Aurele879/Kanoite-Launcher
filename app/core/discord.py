@@ -1,15 +1,20 @@
+import asyncio
+import queue
 import threading
-import time
 from pypresence import Presence
 
 """
 === DISCORD RICH PRESENCE ===
 """
-presence = Presence("1495473776043757819")
+_CLIENT_ID = "1495473776043757819"
+_state_queue = queue.Queue()
 
 
 def discord_presence_worker():
     """ Set up and maintain connection with the Discord Rich Presence API """
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    presence = Presence(_CLIENT_ID, loop=loop)
     try:
         presence.connect()
         presence.update(
@@ -18,9 +23,15 @@ def discord_presence_worker():
             small_image="block"
         )
         while True:
-            time.sleep(15)
+            state = _state_queue.get()
+            presence.update(state=state)
     except Exception:
         pass
+    finally:
+        try:
+            loop.close()
+        except Exception:
+            pass
 
 
 def start_discord_presence():
@@ -31,7 +42,4 @@ def start_discord_presence():
 
 def update_discord_presence(state):
     """ Update current user activity on Discord """
-    try:
-        presence.update(state=state)
-    except Exception:
-        pass
+    _state_queue.put(state)
