@@ -23,6 +23,55 @@ The software is made to separate profiles made by the player. To make it simple,
 | **Customizable settings** | ✅ |
 | **Discord Rich Presence** | ✅ |
 
+## 📦 Installation
+
+> [!TIP]
+> **Looking for the easiest way to install Kanoite Launcher?**
+> Before trying to compile the project yourself, you can simply download and run the ready-to-use installer directly from the [**Releases**](https://github.com/Aurele879/Kanoite-Launcher/releases) section!
+
+### Build from Source
+
+If you prefer to build the launcher yourself as a standalone Windows executable:
+
+#### 1. Prerequisites
+- **[Python 3.10+](https://www.python.org/downloads/)** (tested with Python 3.12) — make sure to check **"Add Python to PATH"** during installation.
+- **Microsoft Edge WebView2 Runtime** (pre-installed on Windows 10/11, used by the native window).
+
+#### 2. Install Dependencies
+Clone the repository, open a terminal in the project root folder, and install the required `pip` modules:
+
+```bash
+pip install nicegui pywebview minecraft-launcher-lib requests pypresence pyinstaller
+```
+
+#### 3. Build the Standalone Executable (One-Dir)
+Run the following PyInstaller command from the project root directory to generate a self-contained `--onedir` build that works on **any Windows machine, even without Python installed**:
+
+```bash
+pyinstaller --onedir --windowed --noconfirm --clean --contents-directory "." --name "launcher" --icon "app/assets/icon.ico" --paths "app" --add-data "app/assets;assets" --collect-all nicegui --collect-all webview --collect-all pythonnet --collect-all clr_loader --collect-all minecraft_launcher_lib --collect-all certifi --collect-submodules uvicorn --hidden-import pypresence app/main.py
+```
+
+#### 4. Output Folder Structure
+The `--add-data "app/assets;assets"` flag automatically copies the `assets/` folder alongside `launcher.exe` in `dist/launcher/` (no manual copy needed).
+
+*(The `data/`, `game/`, and `integrated_game/` folders are created automatically on first launch — copy your existing ones next to the `.exe` only if you want to migrate your profiles and settings.)*
+
+Your final distribution folder should look like this:
+
+```text
+dist/launcher/
+├── launcher.exe
+├── assets/
+│   ├── bg.png
+│   ├── icon.ico
+│   ├── integrated.mrpack
+│   └── logo.png
+└── (bundled Python runtime & library files)
+```
+
+> [!IMPORTANT]
+> To run the launcher on another computer without Python, copy or zip the **entire** `dist/launcher/` folder (not just `launcher.exe`).
+
 ## 📔 Versions History
 
 The launcher has evolved a lot since its creation. Although there was no mention of it, I followed a plan in my head, and here it is !
