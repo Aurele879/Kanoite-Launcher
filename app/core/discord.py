@@ -11,22 +11,42 @@ _state_queue = queue.Queue()
 
 
 def discord_presence_worker():
-    """ Set up and maintain connection with the Discord Rich Presence API """
+    """ Maintain an optional connection with Discord Rich Presence and publish state updates """
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
-    presence = Presence(_CLIENT_ID, loop=loop)
+    presence = None
+    connected = False
+
+    def try_update(state):
+        nonlocal presence, connected
+        if not connected:
+            try:
+                presence = Presence(_CLIENT_ID, loop=loop)
+                presence.connect()
+                connected = True
+            except Exception:
+                connected = False
+                return
+
+        try:
+            presence.update(
+                state=state,
+                large_text="Kanoite Launcher",
+                small_image="block",
+            )
+        except Exception:
+            connected = False
+
     try:
-        presence.connect()
-        presence.update(
-            state="Idle",
-            large_text="Kanoite Launcher",
-            small_image="block"
-        )
+        try_update("Idle")
         while True:
             state = _state_queue.get()
-            presence.update(state=state)
-    except Exception:
-        pass
+            while not _state_queue.empty():
+                try:
+                    state = _state_queue.get_nowait()
+                except queue.Empty:
+                    break
+            try_update(state)
     finally:
         try:
             loop.close()
@@ -41,5 +61,5 @@ def start_discord_presence():
 
 
 def update_discord_presence(state):
-    """ Update current user activity on Discord """
+    """ Enqueue a user activity update for Discord Rich Presence """
     _state_queue.put(state)
