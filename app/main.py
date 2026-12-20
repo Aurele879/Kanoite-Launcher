@@ -16,4 +16,4 @@ if __name__ in {"__main__", "__mp_main__"}:
 
     LauncherGUI()
     app.native.window_args["min_size"] = (1000, 550)
-    ui.run(title="Kanoite Launcher", native=True, window_size=(1000, 550), reload=False)
+    ui.run(title="Kanoite Launcher", native=True, window_size=(1000, 550), reload=False, uvicorn_logging_level='critical')

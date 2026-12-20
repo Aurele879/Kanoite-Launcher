@@ -11,6 +11,8 @@ instances/
 data/
 game/
 integrated_game/
+logs/
+config/
 
 # Virtual environments
 venv/
