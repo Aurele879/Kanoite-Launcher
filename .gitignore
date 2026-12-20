@@ -19,3 +19,6 @@ venv/
 env/
 .venv/
 .vscode/
+
+# Other
+MEMO.MD

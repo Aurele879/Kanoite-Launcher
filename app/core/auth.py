@@ -135,6 +135,10 @@ def complete_login_with_token(ms_access_token, ms_refresh_token, status_callback
     return account_data
 
 
+class SessionExpiredError(Exception):
+    """Raised when the saved Microsoft refresh token is expired or revoked."""
+
+
 def refresh_account_token(refresh_token, status_callback=None):
 #Refresh Minecraft account credentials using the saved refresh token
     payload = {
@@ -147,9 +151,13 @@ def refresh_account_token(refresh_token, status_callback=None):
         "Content-Type": "application/x-www-form-urlencoded"
     }
 
+    network_error = None
     try:
         response = requests.post(TOKEN_URL, data=payload, headers=headers, timeout=15)
         response_data = response.json()
+    except requests.RequestException as error:
+        network_error = error
+        response_data = {}
     except Exception:
         response_data = {}
 
@@ -160,7 +168,9 @@ def refresh_account_token(refresh_token, status_callback=None):
             pass
 
     if "access_token" not in response_data:
-        raise Exception("Session expired or invalid refresh token.")
+        if network_error is not None:
+            raise network_error
+        raise SessionExpiredError("Session expired or invalid refresh token.")
 
     new_ms_access_token = response_data["access_token"]
     new_ms_refresh_token = response_data.get("refresh_token", refresh_token)

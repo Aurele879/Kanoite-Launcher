@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from nicegui import app, ui
 from core import config, discord
-from ui.controller import LauncherGUI
+from ui.orchestrator import LauncherGUI
 
 """
 === APPLICATION ENTRY POINT ===

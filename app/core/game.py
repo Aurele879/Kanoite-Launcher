@@ -1,3 +1,4 @@
+import os
 import subprocess
 import time
 import uuid
@@ -60,6 +61,25 @@ def get_installed_and_available_versions(selected_profile):
     except Exception:
         pass
     return version_list
+
+ 
+
+def install_modloader(profile, name):
+    """ Install the requested modloader (forge, fabric, neoforge) for a profile """
+    profile_dir = os.path.abspath(profile.profile_directory)
+    os.makedirs(profile_dir, exist_ok=True)
+
+    mod_loader = minecraft_launcher_lib.mod_loader.get_mod_loader(name.lower())
+    loader_version = mod_loader.get_latest_loader_version(profile.version)
+    installed_version_id = mod_loader.get_installed_version(profile.version, loader_version)
+
+    installed_ids = {
+        v["id"] for v in minecraft_launcher_lib.utils.get_installed_versions(profile_dir)
+    }
+    if installed_version_id not in installed_ids:
+        mod_loader.install(profile.version, profile_dir, loader_version=loader_version)
+
+    return installed_version_id
 
 
 def install_and_launch_game(profile):
