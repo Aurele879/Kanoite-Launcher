@@ -90,4 +90,4 @@ The launcher has evolved a lot since its creation. Although there was no mention
 
 ☑️The Microsoft Update (2.0 / 2.1) : Added turnkey official Microsoft account authentication (OAuth2 Device Code Flow, token refresh, Xbox Live & Minecraft Services integration)
 
-🔜 The Overhaul Update (3.0) : Major Refactor, changed GUI library, bugfixes, new integrated profile with a custom modpack.
+☑️ The Overhaul Update (3.0) : Major Refactor, changed GUI library, bugfixes, new integrated profile with a custom modpack.
