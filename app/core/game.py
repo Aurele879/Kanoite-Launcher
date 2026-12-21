@@ -173,25 +173,10 @@ def is_version_installed_properly(minecraft_directory, version_id):
         elif not any(os.path.isfile(jar) and os.path.getsize(jar) > 0 for jar in candidate_jars):
             return False
 
-        classpath_entries = [
-            entry
-            for entry in minecraft_launcher_lib.command.get_libraries(data, abs_dir).split(os.pathsep)
-            if entry
-        ]
-        for library_path in classpath_entries[:-1]:
-            if not os.path.isfile(library_path) or os.path.getsize(library_path) == 0:
-                return False
-
         asset_index_id = data.get("assetIndex", {}).get("id") if isinstance(data.get("assetIndex"), dict) else None
         if asset_index_id:
             asset_index_path = os.path.join(abs_dir, "assets", "indexes", f"{asset_index_id}.json")
             if not os.path.isfile(asset_index_path) or os.path.getsize(asset_index_path) == 0:
-                return False
-
-        jvm_component = data.get("javaVersion", {}).get("component") if isinstance(data.get("javaVersion"), dict) else None
-        if jvm_component:
-            bundled_java = minecraft_launcher_lib.runtime.get_executable_path(jvm_component, abs_dir)
-            if not bundled_java or not os.path.isfile(bundled_java):
                 return False
 
         return True
